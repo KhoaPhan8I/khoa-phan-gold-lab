@@ -8,6 +8,10 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;background:#07080c;color:#f
 h1{color:#e8c547;letter-spacing:-.03em}
 li{margin:12px 0;color:#b7bdd0}
 a{color:#e8c547;font-weight:700;text-decoration:none}
+h2{font-size:1.2rem;letter-spacing:-.02em;margin:30px 0 10px}
+details{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 16px;margin:10px 0;background:rgba(255,255,255,.02)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0;color:#b7bdd0}
 @media print{body{background:#fff;color:#000}.wrap{border:none}a{color:#000}}
 </style></head><body>
 <div class="wrap">
@@ -19,6 +23,36 @@ a{color:#e8c547;font-weight:700;text-decoration:none}
 <li>Giờ giao dịch EA khớp phiên bạn chịu slippage.</li>
 <li>Logic không giải thích được bằng rule → dừng.</li>
 </ol>
+<p style="margin:0 0 4px"><a href="calculator.html">Mở Calculator XAUUSD: margin, pip value, khối lượng theo risk →</a></p>
+<h2>Đọc thông số hợp đồng (specification)</h2>
+<ul>
+<li>Mở bảng specification của symbol XAUUSD trên nền tảng của broker: contract size, min lot, max lot, bước lot, stop out level.</li>
+<li>Ghi contract size vào cách tính của bạn: <a href="calculator.html">Calculator XAUUSD</a> mặc định 100 oz/lot; nếu broker của bạn khác thì mọi con số margin và pip value đều phải tính lại.</li>
+<li>Kiểm tra cách đếm pip/point của symbol (0.10 hay 0.01 USD/oz) để khoảng cách stop nhập vào đúng.</li>
+</ul>
+<h2>Spread và commission: tính tổng chi phí</h2>
+<ul>
+<li>Tổng chi phí mỗi lệnh = spread × contract size × lots + commission × lots (nếu tài khoản có commission).</li>
+<li>Tài khoản có commission thường đi kèm spread hẹp hơn; tài khoản không commission thường gộp chi phí vào spread. So sánh tổng chi phí của cả hai, không so riêng từng mục.</li>
+<li>Đo spread lúc tin (NFP/FOMC) trên đúng loại tài khoản — chi phí lúc đó mới là chi phí thật của EA.</li>
+</ul>
+<h2>Margin và stop-out</h2>
+<ul>
+<li>Tính margin yêu cầu cho khối lượng dự định, rồi đối chiếu với mức margin thật mà nền tảng hiển thị.</li>
+<li>Ghi lại stop out level (%) của loại tài khoản; free margin càng mỏng thì stop out đến càng sớm.</li>
+<li>Không để số dư chỉ vừa đủ margin: giữ phần đệm cho biến động và swap qua đêm.</li>
+</ul>
+<h2>Thử trên demo trước</h2>
+<ul>
+<li>Chạy demo trên cùng broker và cùng loại tài khoản sẽ live, với khối lượng dự định.</li>
+<li>Quan sát spread, slippage, reject trong Journal vài phiên, gồm cả phiên có tin.</li>
+<li>Chỉ chuyển live khi số liệu demo khớp với cách tính của bạn.</li>
+</ul>
+<h2>FAQ</h2>
+<details><summary>Contract size 100 oz/lot là quy định chung không?</summary><p>Không. 100 oz/lot là quy cách phổ biến, nhưng có nền tảng dùng 1 oz, 10 oz hay 1000 oz. Kiểm tra specification; nếu khác 100 oz thì margin và pip value thay đổi theo tỷ lệ.</p></details>
+<details><summary>Vì sao margin yêu cầu khác với margin thật trên nền tảng?</summary><p>Có thể do contract size khác 100 oz, đòn bẩy của symbol hoặc tài khoản khác số bạn nhập, hoặc broker tính margin theo giá khác. Lấy số trên nền tảng làm chuẩn.</p></details>
+<details><summary>Tài khoản spread hẹp có commission hay tài khoản không commission thì rẻ hơn?</summary><p>Chưa chắc. Hãy tính tổng chi phí của một lệnh ở khối lượng thật của bạn trên cả hai loại tài khoản, gồm cả lúc tin, rồi so sánh.</p></details>
+<details><summary>Bao lâu thì chuyển từ demo sang live?</summary><p>Khi số liệu demo (spread, slippage, reject) khớp với cách tính của bạn trong nhiều phiên, gồm cả phiên tin. Không có con số chung cho mọi người.</p></details>
 <div style="margin:20px 0;padding:16px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.02)">
 <h3 style="margin:0 0 8px;font-size:1.05rem">Tài khoản tham khảo để đo spread (Exness — link đối tác)</h3>
 <p style="color:#b7bdd0;margin:0 0 10px">Bạn có thể mở tài khoản demo/MT5 trên Exness (Standard, Raw Spread, Zero, Pro, Standard Cent) để tự đo spread quanh tin NFP/FOMC trước khi chạy live. <strong style="color:#f4f4f6">Công khai đối tác (affiliate):</strong> đây là liên kết đối tác; nếu bạn đăng ký và giao dịch đủ điều kiện, chủ trang có thể nhận hoa hồng đối tác mà không tăng chi phí cho bạn. Trang này không thuộc sở hữu hoặc vận hành bởi Exness. Giao dịch vàng/CFD là sản phẩm phức tạp, có rủi ro cao và có thể không phù hợp với mọi người; bạn có thể mất toàn bộ tiền đã nạp; đọc kỹ điều khoản trước khi quyết định.</p>
