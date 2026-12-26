@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>XAUUSD calculator: margin, pip value, position size — Khoa Phan Gold Lab</title>
+<meta name="description" content="Estimate required margin, pip value, spread cost and risk-based position size for XAUUSD. Illustrative results using a contract size of 100 oz per lot."/>
+<link rel="canonical" href="https://khoaphan8i.github.io/khoa-phan-gold-lab/calculator-en.html"/>
+<link rel="alternate" hreflang="vi" href="https://khoaphan8i.github.io/khoa-phan-gold-lab/calculator.html"/>
+<link rel="alternate" hreflang="en" href="https://khoaphan8i.github.io/khoa-phan-gold-lab/calculator-en.html"/>
+<link rel="alternate" hreflang="x-default" href="https://khoaphan8i.github.io/khoa-phan-gold-lab/calculator.html"/>
+<meta property="og:title" content="XAUUSD calculator — Khoa Phan Gold Lab"/>
+<meta property="og:description" content="Margin, pip value, spread cost and risk-based position size for XAUUSD. Illustrative results."/>
+<meta property="og:url" content="https://khoaphan8i.github.io/khoa-phan-gold-lab/calculator-en.html"/>
+<style>
+:root{
+  --bg:#07080c; --bg2:#0c0e14; --card:rgba(255,255,255,.03);
+  --line:rgba(255,255,255,.08); --text:#f4f4f6; --muted:#9aa0b4;
+  --gold:#e8c547; --gold2:#f0d56a; --ok:#3dd68c;
+  --shadow:0 30px 80px rgba(0,0,0,.45);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{padding-bottom:88px;
+  margin:0; font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+  background:radial-gradient(1200px 600px at 70% -10%, rgba(232,197,71,.12), transparent 55%),
+             radial-gradient(900px 500px at 10% 20%, rgba(80,100,255,.08), transparent 50%),
+             var(--bg);
+  color:var(--text); line-height:1.55; overflow-x:hidden;
+}
+a{color:inherit; text-decoration:none}
+.container{width:min(1120px, calc(100% - 40px)); margin:0 auto}
+.nav{
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(16px);
+  background:rgba(7,8,12,.72); border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:16px}
+.brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.02em}
+.logo{
+  width:34px; height:34px; border-radius:10px;
+  background:linear-gradient(135deg,var(--gold),#8a6a10);
+  box-shadow:0 0 0 1px rgba(232,197,71,.35), 0 8px 24px rgba(232,197,71,.25);
+}
+.nav-links{display:flex; gap:18px; color:var(--muted); font-size:14px; font-weight:600}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:flex; gap:10px; align-items:center}
+.lang{font-size:13px; color:var(--gold); font-weight:700; padding:8px 10px}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:12px 18px; border-radius:999px; font-weight:800; font-size:14px;
+  border:1px solid transparent; transition:.2s ease; cursor:pointer;
+}
+.btn-primary{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#111}
+.btn-primary:hover{transform:translateY(-1px); box-shadow:0 10px 30px rgba(232,197,71,.25)}
+.btn-ghost{border-color:var(--line); color:var(--text); background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:rgba(232,197,71,.45); color:var(--gold)}
+.hero{padding:72px 0 40px; display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center}
+.badge{
+  display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px;
+  border:1px solid rgba(232,197,71,.35); background:rgba(232,197,71,.08);
+  color:var(--gold); font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+}
+.hero h1{
+  margin:18px 0 14px; font-size:clamp(2.4rem, 5vw, 4rem); line-height:1.05;
+  letter-spacing:-.045em; font-weight:800;
+}
+.hero h1 em{font-style:normal; color:var(--gold)}
+.lead{color:var(--muted); font-size:1.1rem; max-width:34rem; margin:0 0 26px}
+.cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:22px}
+.trust{display:flex; flex-wrap:wrap; gap:14px 22px; color:var(--muted); font-size:13px}
+.trust strong{color:var(--text)}
+.panel{
+  position:relative; border:1px solid var(--line); border-radius:28px; background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
+  box-shadow:var(--shadow); overflow:hidden; min-height:420px;
+}
+.panel::before{
+  content:""; position:absolute; inset:-40% -20% auto auto; width:320px; height:320px;
+  background:radial-gradient(circle, rgba(232,197,71,.18), transparent 70%); pointer-events:none;
+}
+.panel-top{display:flex; justify-content:space-between; align-items:center; padding:16px 18px; border-bottom:1px solid var(--line); color:var(--muted); font-size:12px; font-weight:600}
+.dots{display:flex; gap:6px}
+.dots i{width:8px; height:8px; border-radius:50%; background:#2a2f3d; display:block}
+.dots i:nth-child(1){background:#ff5f57}
+.dots i:nth-child(2){background:#febc2e}
+.dots i:nth-child(3){background:#28c840}
+.chart{padding:18px; height:280px; position:relative}
+.candles{display:flex; align-items:flex-end; gap:8px; height:100%; padding-bottom:24px}
+.candles span{
+  flex:1; border-radius:4px 4px 2px 2px; background:linear-gradient(180deg, rgba(232,197,71,.95), rgba(232,197,71,.35));
+  position:relative; opacity:.9;
+}
+.candles span::after{
+  content:""; position:absolute; left:50%; transform:translateX(-50%); width:2px; background:rgba(232,197,71,.55);
+  top:-18%; bottom:-12%;
+}
+.candles span.down{background:linear-gradient(180deg, rgba(120,140,180,.8), rgba(70,80,110,.35))}
+.candles span.down::after{background:rgba(140,160,200,.45)}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:0 18px 18px}
+.stat{border:1px solid var(--line); border-radius:14px; padding:12px; background:rgba(0,0,0,.2)}
+.stat b{display:block; font-size:13px; color:var(--muted); font-weight:600}
+.stat strong{font-size:18px; letter-spacing:-.02em}
+.section{padding:70px 0}
+.section h2{font-size:clamp(1.6rem, 3vw, 2.3rem); letter-spacing:-.03em; margin:0 0 10px}
+.section .sub{color:var(--muted); max-width:40rem; margin:0 0 28px}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.card{
+  border:1px solid var(--line); border-radius:var(--radius); background:var(--card);
+  padding:22px; display:flex; flex-direction:column; gap:10px; min-height:100%;
+  transition:.2s ease;
+}
+.card:hover{border-color:rgba(232,197,71,.35); transform:translateY(-2px)}
+.card .tag{font-size:12px; font-weight:700; color:var(--gold)}
+.card h3{margin:0; font-size:1.15rem; letter-spacing:-.02em}
+.card p{margin:0; color:var(--muted); font-size:.95rem; flex:1}
+.price{font-weight:800; color:var(--text)}
+.price span{color:var(--gold)}
+.steps{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+.step{border:1px solid var(--line); border-radius:18px; padding:18px; background:rgba(255,255,255,.02)}
+.step .n{width:28px; height:28px; border-radius:9px; display:grid; place-items:center; background:rgba(232,197,71,.12); color:var(--gold); font-weight:800; font-size:13px; margin-bottom:10px}
+.step h3{margin:0 0 6px; font-size:1rem}
+.step p{margin:0; color:var(--muted); font-size:.9rem}
+.faq details{border:1px solid var(--line); border-radius:16px; padding:14px 16px; background:rgba(255,255,255,.02); margin-bottom:10px}
+.faq summary{cursor:pointer; font-weight:700}
+.faq p{color:var(--muted); margin:10px 0 0}
+.foot{
+  border-top:1px solid var(--line); padding:28px 0 50px; color:var(--muted); font-size:13px;
+  display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between;
+}
+.warn{
+  margin-top:18px; padding:14px 16px; border-radius:16px;
+  border:1px solid rgba(232,197,71,.28); background:rgba(232,197,71,.06); color:#d9d0ad; font-size:.92rem;
+}
+@media (max-width:900px){
+  .hero,.grid3,.steps{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .panel{min-height:360px}
+}
+
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tier{border:1px solid var(--line);border-radius:22px;padding:22px;background:rgba(255,255,255,.02);position:relative}
+.tier.featured{border-color:rgba(232,197,71,.55);box-shadow:0 0 0 1px rgba(232,197,71,.2), var(--shadow)}
+.tier .ribbon{position:absolute;top:14px;right:14px;font-size:11px;font-weight:800;color:#111;background:var(--gold);padding:4px 8px;border-radius:999px}
+.tier h3{margin:0 0 6px;font-size:1.2rem}
+.tier .amt{font-size:2rem;font-weight:800;letter-spacing:-.03em;margin:10px 0}
+.tier .amt small{font-size:.95rem;color:var(--muted);font-weight:600}
+.tier ul{margin:0 0 18px;padding-left:1.1rem;color:var(--muted)}
+.tier li{margin:8px 0}
+.req{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:stretch}
+.req-box,.onboard{border:1px solid var(--line);border-radius:22px;padding:22px;background:rgba(255,255,255,.02)}
+.onboard ol{margin:0;padding-left:1.2rem;color:var(--muted)}
+.onboard li{margin:10px 0}
+@media (max-width:900px){.tiers,.req{grid-template-columns:1fr}}
+
+.lead-bar{position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(7,8,12,.92);border-top:1px solid rgba(232,197,71,.35);backdrop-filter:blur(14px)}
+.lead-bar-inner{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;flex-wrap:wrap}
+.lead-bar p{margin:0;color:#c8c8d4;font-size:14px;font-weight:600}
+.lead-bar strong{color:#e8c547}
+
+/* calculator page */
+.page-title{font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:-.035em;line-height:1.12;margin:0 0 10px;font-weight:800}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.calc-form,.calc-results{border:1px solid var(--line);border-radius:22px;padding:22px;background:rgba(255,255,255,.02);min-width:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:13px;font-weight:700;color:var(--muted)}
+.field input,.field select{width:100%;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--text);font:inherit;font-weight:700}
+.field input:focus,.field select:focus{outline:2px solid rgba(232,197,71,.6);outline-offset:1px}
+.field input[aria-invalid="true"]{border-color:#ff7b7b}
+.msg{margin:0;font-size:12px;line-height:1.4;color:#ffb4b4;min-height:1.3em}
+.calc-results h3{margin:0 0 6px}
+.pill{display:inline-block;border:1px solid rgba(232,197,71,.35);border-radius:999px;padding:4px 10px;color:var(--gold);font-size:12px;font-weight:700}
+.res{margin:14px 0 0}
+.res>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.res dt{color:var(--muted);font-size:14px;min-width:0}
+.res dd{margin:0;font-weight:800;text-align:right;flex-shrink:0;overflow-wrap:anywhere}
+.note{color:var(--muted);font-size:.9rem;margin:12px 0 0}
+.status{margin:10px 0 0;font-size:13px;color:#ffb4b4;min-height:1.3em}
+.conv{margin:0;padding-left:1.1rem;color:var(--muted)}
+.conv li{margin:10px 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:var(--gold2);overflow-wrap:anywhere}
+@media (max-width:800px){.calc,.fields{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+</head>
+<body>
+<header class="nav"><div class="container nav-inner">
+  <a class="brand" href="#top"><span class="logo"></span> Khoa Phan Gold Lab</a>
+  <nav class="nav-links">
+    <a href="en.html">Home</a>
+    <a href="#calc">Calculator</a>
+    <a href="#conventions">Conventions</a>
+    <a href="#faq">FAQ</a>
+    <a href="checklist.html">Checklist</a>
+  </nav>
+  <div class="nav-cta">
+    <a class="lang" href="calculator.html">VI</a>
+    <a class="btn btn-primary" href="https://t.me/khoa_phan_ea_mt5_1">Join Telegram</a>
+  </div>
+</div></header>
+
+<main id="top" class="container">
+<section class="section" id="calc">
+  <h1 class="page-title">XAUUSD calculator: margin, pip value, position size</h1>
+  <p class="sub">Enter your balance, risk, stop and lots. This page uses a contract size of 100 oz per lot; every result is illustrative.</p>
+  <div class="calc">
+    <div class="calc-form" id="calc-form" role="group" aria-label="Inputs">
+      <div class="fields">
+        <div class="field">
+          <label for="balance">Balance (USD)</label>
+          <input id="balance" type="text" inputmode="decimal" value="1000" aria-describedby="balance-msg"/>
+          <p class="msg" id="balance-msg"></p>
+        </div>
+        <div class="field">
+          <label for="risk">Risk per trade (%)</label>
+          <input id="risk" type="text" inputmode="decimal" value="1" aria-describedby="risk-msg"/>
+          <p class="msg" id="risk-msg"></p>
+        </div>
+        <div class="field">
+          <label for="stop">Stop distance (pips)</label>
+          <input id="stop" type="text" inputmode="decimal" value="50" aria-describedby="stop-msg"/>
+          <p class="msg" id="stop-msg"></p>
+        </div>
+        <div class="field">
+          <label for="pip">Pip size (USD/oz)</label>
+          <select id="pip">
+            <option value="0.10" selected>0.10</option>
+            <option value="0.01">0.01</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="price">XAUUSD price (USD/oz)</label>
+          <input id="price" type="text" inputmode="decimal" value="3000" aria-describedby="price-msg"/>
+          <p class="msg" id="price-msg"></p>
+        </div>
+        <div class="field">
+          <label for="lots">Lots</label>
+          <input id="lots" type="text" inputmode="decimal" value="0.10" aria-describedby="lots-msg"/>
+          <p class="msg" id="lots-msg"></p>
+        </div>
+        <div class="field">
+          <label for="leverage">Leverage (100 = 1:100)</label>
+          <input id="leverage" type="text" inputmode="decimal" value="100" aria-describedby="leverage-msg"/>
+          <p class="msg" id="leverage-msg"></p>
+        </div>
+        <div class="field">
+          <label for="spread">Spread (USD/oz)</label>
+          <input id="spread" type="text" inputmode="decimal" value="0.50" aria-describedby="spread-msg"/>
+          <p class="msg" id="spread-msg"></p>
+        </div>
+      </div>
+    </div>
+    <div class="calc-results" aria-live="polite">
+      <h3>Illustrative results</h3>
+      <span class="pill" id="r-pip-note">Pip = 0.10 USD/oz (the pip size you chose)</span>
+      <dl class="res">
+        <div><dt>Required margin</dt><dd id="r-margin">—</dd></div>
+        <div><dt>Pip value per 1.00 lot</dt><dd id="r-pip-lot">—</dd></div>
+        <div><dt>Pip value for <span class="lots">0.10</span> lots</dt><dd id="r-pip-pos">—</dd></div>
+        <div><dt>Spread in pips</dt><dd id="r-spread-pips">—</dd></div>
+        <div><dt>Spread cost for <span class="lots">0.10</span> lots</dt><dd id="r-spread-cost">—</dd></div>
+        <div><dt>Position size by risk</dt><dd id="r-size">—</dd></div>
+        <div><dt>Money at risk at the stop, <span class="lots">0.10</span> lots</dt><dd id="r-risk">—</dd></div>
+      </dl>
+      <p class="status" id="status" role="status"></p>
+      <p class="note">Contract size, leverage, fees and swap depend on your broker, account type and region.</p>
+      <p class="note">Required margin is the formulaic minimum, not safe trading capital: positions close to it can be stopped out quickly on normal gold moves.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="conventions">
+  <h2>Conventions used</h2>
+  <p class="sub">The formulas below are the whole calculation on this page. Compare them with the actual contract specification of the symbol on your broker before relying on them.</p>
+  <ul class="conv">
+    <li>Contract size: 100 oz per lot (1.00 lot = 100 oz, 0.10 lot = 10 oz, 0.01 lot = 1 oz)</li>
+    <li>Margin: <code>margin = lots x 100 oz x price / leverage</code></li>
+    <li>Spread cost: <code>spread cost = spread x 100 oz x lots</code> (spread entered in USD/oz, shown with its pip equivalent: spread ÷ pip size)</li>
+    <li>Position size: <code>position size (lots) = (balance x risk percent) / (stop distance in pips x pip value per lot)</code>, with risk percent as a decimal (1% = 0.01) and pip value per lot = 100 oz x pip size</li>
+    <li>Pip value for your lots = pip value per lot x lots. Money at risk at the stop = stop distance in pips x pip value per lot x lots.</li>
+    <li>Position size by risk is not rounded to the broker's lot step.</li>
+  </ul>
+</section>
+
+<section class="section faq" id="faq">
+  <h2>FAQ</h2>
+  <details open><summary>What is a pip on XAUUSD?</summary><p>There is no single convention. This page lets you choose a pip size of 0.10 or 0.01 USD/oz. Enter the stop distance with the same counting: changing the pip size changes the number of pips but not the distance in USD/oz (50 pips x 0.10 = 500 pips x 0.01 = 5.00 USD/oz).</p></details>
+  <details open><summary>Why is the position size by risk an odd number?</summary><p>The result is not rounded to the broker's lot step. If the broker only accepts orders in 0.01 lot steps, round down so you do not exceed your risk budget.</p></details>
+  <details><summary>Is the required margin the money I need to deposit?</summary><p>No. It is the formulaic minimum. With a balance that only just covers the margin, a small move can lead to a stop out; keep a buffer and test on demo first.</p></details>
+  <details><summary>Where do I check the real specification?</summary><p>In the specification table of the XAUUSD symbol on your broker's platform: contract size, min/max lot, lot step, stop out level, commission (if any). Specifications can differ between account types and regions.</p></details>
+</section>
+
+<section class="section">
+  <div class="req-box" style="margin-top:16px;padding:18px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(255,255,255,.02)">
+    <h3>Partner broker reference (Exness)</h3>
+    <p style="color:var(--muted);margin:8px 0 12px"><strong>Affiliate disclosure:</strong> the link below is a partner link; if you register and meet trading conditions, the site owner may earn a partner commission at no extra cost to you. This website is not owned or operated by Exness. Gold/CFD trading involves complex products, carries high risk and may not be suitable for everyone; you can lose all deposited funds — always verify spreads and terms directly with the broker before funding.</p>
+    <div class="cta-row" style="margin-top:10px;gap:10px;flex-wrap:wrap">
+      <a class="btn btn-ghost" href="https://track.exness.com/a/rk7rnl25jp?ex_ol=1&amp;sub_id=seo-goldlab-calc-en&amp;utm_source=goldlab&amp;utm_medium=referral&amp;utm_campaign=en" rel="nofollow sponsored noopener noreferrer" target="_blank">View Exness account types (partner link)</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="container foot">
+  <div>© Khoa Phan Gold Lab · khoaphan0511</div>
+  <div><a href="https://t.me/khoa_phan_ea_mt5_1">Telegram</a> · <a href="https://x.com/khoaphanmql5">X</a> · <a href="https://www.mql5.com/en/users/khoaphan0511/seller">MQL5</a></div>
+</footer>
+
+<script>
+(function(){
+  var OZ = 100, MAX = 1e9, MIN = 1e-6;
+  var NUM = /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
+  var FIELDS = [['balance',MAX],['risk',100],['stop',MAX],['price',MAX],['lots',MAX],['leverage',MAX],['spread',MAX]];
+  var UNITS = {margin:' USD','pip-lot':' USD/pip','pip-pos':' USD/pip','spread-pips':' pips','spread-cost':' USD',size:' lots',risk:' USD'};
+  var T = {
+    empty:'Enter a number greater than 0.',
+    number:'Enter numbers only, for example 0.5 or 1500.',
+    positive:'The value must be greater than 0.',
+    large:'Value too large (maximum 1000000000).',
+    small:'Value too small (minimum 0.000001).',
+    riskMax:'Risk percent cannot exceed 100.',
+    invalid:'Enter a valid value in each marked field to see results.'
+  };
+  function $(id){ return document.getElementById(id); }
+
+  function fmt(x, min){
+    if (x >= MAX) return x.toExponential(2);
+    var s = x.toFixed(Math.min(20, Math.max(min, 5 - Math.floor(Math.log10(x)))));
+    var dot = s.indexOf('.');
+    if (dot < 0) return s;
+    var i = s.length - 1;
+    while (i > dot + min && s.charAt(i) === '0') i--;
+    return s.slice(0, s.charAt(i) === '.' ? i : i + 1);
+  }
+
+  function read(id, max){
+    var el = $(id), v = el.value.trim(), n = NUM.test(v) ? Number(v) : NaN;
+    var text = v === '' ? T.empty : !isFinite(n) ? T.number : !(n > 0) ? T.positive
+      : n > max ? (max === 100 ? T.riskMax : T.large) : n < MIN ? T.small : '';
+    $(id + '-msg').textContent = text;
+    if (text) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    return text ? null : n;
+  }
+
+  function calculate(){
+    var v = {}, ok = true;
+    FIELDS.forEach(function(f){ v[f[0]] = read(f[0], f[1]); if (v[f[0]] === null) ok = false; });
+    var pip = Number($('pip').value), lots = $('lots').value.trim();
+    document.querySelectorAll('.lots').forEach(function(e){ e.textContent = lots; });
+    $('r-pip-note').textContent = 'Pip = ' + $('pip').value + ' USD/oz (the pip size you chose)';
+    var pipLot = OZ * pip;
+    var r = ok ? {
+      margin: v.lots * OZ * v.price / v.leverage,
+      'pip-lot': pipLot,
+      'pip-pos': pipLot * v.lots,
+      'spread-pips': v.spread / pip,
+      'spread-cost': v.spread * OZ * v.lots,
+      size: v.balance * (v.risk / 100) / (v.stop * pipLot),
+      risk: v.stop * pipLot * v.lots
+    } : {};
+    var valid = ok && Object.keys(r).every(function(k){ return isFinite(r[k]); });
+    Object.keys(UNITS).forEach(function(k){ $('r-' + k).textContent = valid ? fmt(r[k], k === 'spread-pips' ? 0 : 2) + UNITS[k] : '—'; });
+    $('status').textContent = valid ? '' : T.invalid;
+  }
+
+  $('calc-form').addEventListener('input', calculate);
+  $('calc-form').addEventListener('change', calculate);
+  calculate();
+})();
+</script>
+</body>
+</html>
