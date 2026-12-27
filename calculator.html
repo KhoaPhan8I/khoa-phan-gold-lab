@@ -256,11 +256,11 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:var(--gol
       <dl class="res">
         <div><dt>Margin yêu cầu</dt><dd id="r-margin">—</dd></div>
         <div><dt>Giá trị pip trên 1.00 lot</dt><dd id="r-pip-lot">—</dd></div>
-        <div><dt>Giá trị pip cho <span class="lots">0.10</span> lot</dt><dd id="r-pip-pos">—</dd></div>
+        <div><dt>Giá trị pip<span class="lots-phrase"> cho <span class="lots">0.10</span> lot</span></dt><dd id="r-pip-pos">—</dd></div>
         <div><dt>Spread quy đổi</dt><dd id="r-spread-pips">—</dd></div>
-        <div><dt>Chi phí spread cho <span class="lots">0.10</span> lot</dt><dd id="r-spread-cost">—</dd></div>
+        <div><dt>Chi phí spread<span class="lots-phrase"> cho <span class="lots">0.10</span> lot</span></dt><dd id="r-spread-cost">—</dd></div>
         <div><dt>Khối lượng theo risk</dt><dd id="r-size">—</dd></div>
-        <div><dt>Tiền rủi ro khi chạm stop, <span class="lots">0.10</span> lot</dt><dd id="r-risk">—</dd></div>
+        <div><dt>Tiền rủi ro khi chạm stop<span class="lots-phrase">, <span class="lots">0.10</span> lot</span></dt><dd id="r-risk">—</dd></div>
       </dl>
       <p class="status" id="status" role="status"></p>
       <p class="note">Quy cách hợp đồng, đòn bẩy, phí và swap phụ thuộc vào broker, loại tài khoản và khu vực của bạn.</p>
@@ -346,6 +346,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:var(--gol
     var v = {}, ok = true;
     FIELDS.forEach(function(f){ v[f[0]] = read(f[0], f[1]); if (v[f[0]] === null) ok = false; });
     var pip = Number($('pip').value), lots = $('lots').value.trim();
+    document.querySelectorAll('.lots-phrase').forEach(function(e){ e.hidden = v.lots === null; });
     document.querySelectorAll('.lots').forEach(function(e){ e.textContent = lots; });
     $('r-pip-note').textContent = 'Pip = ' + $('pip').value + ' USD/oz (pip size bạn đã chọn)';
     var pipLot = OZ * pip;

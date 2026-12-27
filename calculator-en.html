@@ -256,11 +256,11 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:var(--gol
       <dl class="res">
         <div><dt>Required margin</dt><dd id="r-margin">—</dd></div>
         <div><dt>Pip value per 1.00 lot</dt><dd id="r-pip-lot">—</dd></div>
-        <div><dt>Pip value for <span class="lots">0.10</span> lots</dt><dd id="r-pip-pos">—</dd></div>
+        <div><dt>Pip value<span class="lots-phrase"> for <span class="lots">0.10</span> lots</span></dt><dd id="r-pip-pos">—</dd></div>
         <div><dt>Spread in pips</dt><dd id="r-spread-pips">—</dd></div>
-        <div><dt>Spread cost for <span class="lots">0.10</span> lots</dt><dd id="r-spread-cost">—</dd></div>
+        <div><dt>Spread cost<span class="lots-phrase"> for <span class="lots">0.10</span> lots</span></dt><dd id="r-spread-cost">—</dd></div>
         <div><dt>Position size by risk</dt><dd id="r-size">—</dd></div>
-        <div><dt>Money at risk at the stop, <span class="lots">0.10</span> lots</dt><dd id="r-risk">—</dd></div>
+        <div><dt>Money at risk at the stop<span class="lots-phrase">, <span class="lots">0.10</span> lots</span></dt><dd id="r-risk">—</dd></div>
       </dl>
       <p class="status" id="status" role="status"></p>
       <p class="note">Contract size, leverage, fees and swap depend on your broker, account type and region.</p>
@@ -346,6 +346,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:var(--gol
     var v = {}, ok = true;
     FIELDS.forEach(function(f){ v[f[0]] = read(f[0], f[1]); if (v[f[0]] === null) ok = false; });
     var pip = Number($('pip').value), lots = $('lots').value.trim();
+    document.querySelectorAll('.lots-phrase').forEach(function(e){ e.hidden = v.lots === null; });
     document.querySelectorAll('.lots').forEach(function(e){ e.textContent = lots; });
     $('r-pip-note').textContent = 'Pip = ' + $('pip').value + ' USD/oz (the pip size you chose)';
     var pipLot = OZ * pip;
